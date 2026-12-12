@@ -31,5 +31,6 @@ app.post('/api/admin/save',wrap(async(r,res)=>{if(!adm(r,res))return;const {cfg,
  if(cfg)await put('cfg',cfg);if(Array.isArray(series))await put('series',series.map(({views,...s})=>s));
  if(Array.isArray(users)){const ok=users.filter(x=>x&&x.u);await q('delete from users where u<>all($1::text[])',[ok.map(x=>x.u)]);for(const x of ok)await q('update users set ban=$2 where u=$1',[x.u,!!x.ban])}
  res.json({ok:1})}));
+app.get('/health',(r,res)=>res.send('ok'));
 app.use(express.static(__dirname+'/public'));
 app.listen(E.PORT||3000,()=>console.log('DramaPall çalışıyor'));
