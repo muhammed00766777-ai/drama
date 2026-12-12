@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>DramaPall | Kısa Drama Dizileri</title>
+<meta name="claude:search" content="DramaPall, kısa drama ve mini dizi izleme sitesi. Katalog, trendler, kategoriler, bölüm oynatıcı ve hız ayarları ile yönetici paneli içerir. Shortizle benzeri, kırmızı temalı.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--c:#e50914;--bg:#0b0708;--bg2:#17100f;--bd:#2b1c1c;--tx:#f5eeee;--mt:#a89a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px system-ui,Segoe UI,Arial,sans-serif}
+a{color:inherit}button,input,select,textarea{font:inherit;color:var(--tx)}
+header{position:sticky;top:0;z-index:20;background:#0b0708ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);display:flex;gap:14px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px;font-style:italic;cursor:pointer}.logo b{color:var(--c)}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav a,.nb{padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--mt);text-decoration:none;background:none;border:0}nav a:hover,.nb:hover{color:var(--tx);background:var(--bg2)}
+.btn{background:var(--c);border:0;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer}.btn.g{background:var(--bg2);border:1px solid var(--bd)}.btn.s{padding:5px 11px;font-size:13px}.btn.on{background:var(--c)}
+input,select,textarea{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;width:100%}
+.ann{background:var(--c);text-align:center;padding:8px;font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.side{position:fixed;top:120px;width:150px;display:none;z-index:5}.side.l{left:calc(50% - 720px)}.side.r{right:calc(50% - 720px)}
+@media(min-width:1450px){.side{display:block}}
+.ad{display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--c);border-radius:10px;background:var(--bg2);color:var(--mt);text-decoration:none;overflow:hidden;font-size:13px;padding:8px}
+.ad img{width:100%;display:block}.side .ad{height:480px}.top .ad{height:80px;margin-bottom:16px}
+.hero{border-radius:16px;min-height:280px;background:linear-gradient(90deg,#0b0708 35%,#0b070866),var(--bg2) center/cover;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-bottom:22px;border:1px solid var(--bd)}
+.hero h1{font-size:34px;margin:0;max-width:520px}.hero p{max-width:520px;color:var(--mt);margin:0}
+h2{margin:24px 0 12px;font-size:21px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{cursor:pointer;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;position:relative;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--c)}
+.cv{aspect-ratio:2/3;background:linear-gradient(160deg,#3a0a0e,#120808) center/cover;position:relative}
+.bg{position:absolute;top:6px;left:6px;display:flex;gap:4px}.bg i{font-style:normal;background:#000b;font-size:11px;padding:2px 6px;border-radius:5px;font-weight:700}.bg i.ai{color:#ff8a8a}
+.rk{position:absolute;bottom:4px;left:8px;font-size:34px;font-weight:900;text-shadow:0 2px 6px #000}
+.card .in{padding:9px 10px}.card b{display:block;font-size:14px;line-height:1.25}.card small{color:var(--mt)}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:8px;padding:5px 10px;margin:3px 4px 3px 0;font-size:13px;background:var(--bg2)}
+.det{display:grid;grid-template-columns:220px 1fr;gap:24px}@media(max-width:700px){.det{grid-template-columns:1fr}}
+.det .cv{border-radius:14px}
+.pl{background:#000;border-radius:12px;overflow:hidden;margin:14px 0}.pl video,.pl iframe{width:100%;max-height:70vh;display:block;border:0;aspect-ratio:16/9}
+.set{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.set span{color:var(--mt);font-size:13px}
+.eps{display:flex;flex-wrap:wrap;gap:8px}.ep{width:56px;padding:12px 0;text-align:center;font-weight:800;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;cursor:pointer}.ep.on,.ep:hover{background:var(--c);border-color:var(--c)}
+.mod{position:fixed;inset:0;background:#000c;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.mb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:22px;width:100%;max-width:380px;display:grid;gap:10px}
+.adm{display:grid;grid-template-columns:190px 1fr;gap:18px}@media(max-width:760px){.adm{grid-template-columns:1fr}}
+.adm aside{display:flex;flex-direction:column;gap:4px}.adm aside button{text-align:left;padding:10px 12px;border-radius:8px;border:0;background:none;cursor:pointer;color:var(--mt)}.adm aside button.on{background:var(--c);color:#fff}
+.pn{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.st div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px}.st b{font-size:24px;color:var(--c);display:block}
+.f{display:grid;gap:5px;margin-bottom:10px}.f label{color:var(--mt);font-size:13px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;background:var(--c);border-radius:4px 4px 0 0;position:relative;min-height:2px}.bars span{position:absolute;bottom:-18px;font-size:10px;color:var(--mt);left:0}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.tg{display:flex;align-items:center;gap:10px}.tg input{width:auto}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--c);padding:10px 18px;border-radius:99px;z-index:99;display:none}
+footer{text-align:center;color:var(--mt);padding:30px 10px;border-top:1px solid var(--bd);margin-top:30px}
+.thr .wrap{max-width:1500px}
+#sp{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;pointer-events:none;animation:so .5s 1.2s forwards}@keyframes so{to{opacity:0;visibility:hidden}}#sp .logo{font-size:46px;animation:zi 1s both}@keyframes zi{from{transform:scale(.6);opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden}.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#e5091466,transparent 45%);animation:fl 6s ease-in-out infinite alternate;pointer-events:none}@keyframes fl{to{transform:translate(-40px,30px) scale(1.2)}}
+.mq{overflow:hidden;margin:6px 0 18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.mq div{display:flex;gap:10px;width:max-content;animation:mqa 40s linear infinite}.mq:hover div{animation-play-state:paused}.mq span{white-space:nowrap;padding:8px 16px;border:1px solid var(--bd);border-radius:99px;background:var(--bg2);cursor:pointer;transition:.2s}.mq span:hover{background:var(--c)}@keyframes mqa{to{transform:translateX(-50%)}}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stp div{background:linear-gradient(160deg,#2a0a0e,var(--bg2));border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center;color:var(--mt);font-size:13px}.stp b{display:block;font-size:26px;color:#fff}
+.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:760px;margin:auto;background:#150d0df2;backdrop-filter:blur(14px);border:1px solid var(--c);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;animation:fi .6s .8s both;box-shadow:0 10px 40px #000}.ckb>div:first-child{flex:1 1 280px}.ckb p{margin:4px 0 0;color:var(--mt);font-size:13px}.cb{display:flex;gap:8px;flex-wrap:wrap}
+.lg2{max-width:760px;margin:auto;line-height:1.75}.lg2 h1{font-size:32px}.lg2 h3{margin:22px 0 6px;color:#ffb3b3}.lg2 p{color:#d8cccc}.nv{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fl{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px}.fl a{cursor:pointer}.fl a:hover{color:var(--c)}.sm{max-height:60%;overflow:auto}
+@media(max-width:760px){.stp{grid-template-columns:repeat(2,1fr)}.ckb{bottom:76px}}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes shine{to{background-position:-200% 0}}@keyframes pulse{50%{box-shadow:0 0 34px var(--c),0 0 0 8px #e5091422}}@keyframes kb{to{background-position:60% 40%;background-size:114%}}
+.wrap{animation:fi .5s both}.card{animation:fi .5s both;animation-delay:calc(var(--n,0)*.05s)}.card:hover{box-shadow:0 12px 30px #e5091455}
+.btn{transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px #e5091466}.btn:active{transform:scale(.95)}
+.logo{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:900;letter-spacing:-1px;font-style:italic}.li{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--c),#ff7a45);display:grid;place-items:center;font-size:16px;font-style:normal;box-shadow:0 0 22px var(--c);animation:pulse 2.4s infinite}.lt{background:linear-gradient(90deg,#fff 0,#ffb3b3 40%,#fff 60%);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 0 8px var(--c))}
+.hero{background-size:cover;animation:kb 20s ease-in-out infinite alternate}.hero h1{animation:fi .8s .1s both;background:linear-gradient(90deg,#fff,#ffb0b0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero .btn{animation:fi .8s .3s both}
+.wt{display:grid;grid-template-columns:1fr 380px 340px;gap:22px;align-items:start}.wi h1{font-size:28px;margin:8px 0}.ac{color:#ffb3b3}.crumb{color:var(--mt);font-size:13px}
+.vp{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;width:min(100%,calc(80vh*9/16));margin:auto;box-shadow:0 20px 60px #e5091433;border:1px solid var(--bd)}.vp video,.vp iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+.vt{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:3}.chip{background:#000a;border:1px solid #fff2;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.vs{position:absolute;right:8px;top:42%;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:3;font-size:10px;font-weight:800}.vs button,.cr button{background:#0008;border:1px solid #fff2;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:14px}
+.bp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;background:var(--c);font-size:30px;cursor:pointer;z-index:3;animation:pulse 2s infinite;color:#fff}
+.vc{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,#000d);z-index:3}.skb{height:6px;background:#fff3;border-radius:9px;cursor:pointer;margin-bottom:10px}.skb i{display:block;height:100%;width:0;background:var(--c);border-radius:9px}
+.cr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cr input{flex:1;accent-color:var(--c);padding:0}.cr span{margin-left:auto;font-size:13px}
+.sm{display:none;position:absolute;right:10px;bottom:120px;z-index:4;background:#111e;border:1px solid var(--bd);border-radius:14px;padding:12px;width:230px;gap:8px;flex-wrap:wrap}.sm.on{display:flex}.nov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mt);padding:20px}
+.wp{background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:14px}.eg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:56vh;overflow:auto}.eg .ep{width:auto;padding:12px 0;transition:.2s}.ab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.er{display:grid;grid-template-columns:26px 1fr 1.4fr auto auto;gap:6px;align-items:center;margin-bottom:8px}.er small{grid-column:2/-1}.ok{color:#6f6}
+.bn{display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0b0708f2;backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}.bn a{flex:1;text-align:center;font-size:19px;cursor:pointer}.bn small{display:block;font-size:10px;color:var(--mt)}
+@media(max-width:1100px){.wt{grid-template-columns:380px 1fr}.wi{order:3;grid-column:1/-1}}
+@media(max-width:800px){.wt{grid-template-columns:1fr}.eg{max-height:none}}
+@media(max-width:760px){.bn{display:flex}body{padding-bottom:70px}nav{display:none}header{padding:10px 12px}header input{flex:1 1 100%;max-width:none!important;order:5}.hero{padding:22px;min-height:220px}.hero h1{font-size:25px}.wrap{padding:12px}.adm aside{flex-direction:row;overflow-x:auto}.adm aside button{white-space:nowrap}.er{grid-template-columns:1fr 1fr}.er small{grid-column:1/-1}.logo{font-size:24px}}
+</style></head><body><div id="sp"><div class="logo"><span class="li">▶</span><span class="lt">DramaPall</span></div></div><div id="app"></div><div id="toast"></div>
+<script>
+const K='dramapall_v1',PK='dramapall_pref';
+const CATS=['Aksiyon','Aşk','Mafya & Suç','Fantastik','Gizli Kimlik','Tarih & Saray','Boşanma & Pişmanlık','Büyücüler','Aile','Animasyon','Bilim Kurgu','Komedi','Gerilim','Intikam'];
+const D={cfg:{name:'DramaPall',color:'#e50914',spd:1,adText:'Reklam vermek için tıkla',adLink:'mailto:reklam@dramapall.com',adsOn:true,maint:false,ann:'',annOn:false,adL:{img:'',link:''},adR:{img:'',link:''},adT:{img:'',link:''}},series:[],users:[],vis:{total:0,days:{},uniq:0}};
+let S,P={spd:1,auto:true,loop:false,br:1,thr:false,pos:{}},V={p:'home',id:0,ep:0,q:'',cat:'',tab:'dash',me:null,edit:0,log:0},CV='';
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=s=>/^(https:|http:|data:image\/|mailto:)/.test(s||'')?s:'';
+function ld(){try{S=JSON.parse(localStorage.getItem(K))}catch(x){}S=S||{};S.cfg=Object.assign({},D.cfg,S.cfg);S.series=S.series||[];S.users=S.users||[];S.vis=Object.assign({},D.vis,S.vis);try{Object.assign(P,JSON.parse(localStorage.getItem(PK)))}catch(x){}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){toast('Depolama dolu, küçük kapak kullanın')}}
+function sp(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(x){}}
+function toast(t){const o=$('toast');o.textContent=t;o.style.display='block';setTimeout(()=>o.style.display='none',2200)}
+const today=()=>new Date().toISOString().slice(0,10);
+function visit(){S.vis.total++;S.vis.days[today()]=(S.vis.days[today()]||0)+1;try{if(!localStorage.getItem('dp_seen')){localStorage.setItem('dp_seen',1);S.vis.uniq++}}catch(x){}sv()}
+const go=(p,o={})=>{Object.assign(V,{p,q:'',cat:''},o);try{history.pushState({p,o},'')}catch(x){}R();scrollTo(0,0)};
+onpopstate=ev=>{const s=ev.state;Object.assign(V,{p:'home',q:'',cat:'',id:0,ep:0},s?Object.assign({p:s.p},s.o):{});R()};
+const adm=()=>V.me&&V.me.admin;
+function ad(k,cls){const a=S.cfg['ad'+k];if(!S.cfg.adsOn)return'';const l=U(a.link)||U(S.cfg.adLink);return `<div class="${cls}"><a class="ad" href="${e(l)}" target="_blank" rel="noopener">${U(a.img)?`<img src="${e(a.img)}" alt="">`:e(S.cfg.adText)+'<br>📢'}</a></div>`}
+function card(s,i){return `<div class="card" onclick="go('detail',{id:${s.id},ep:0})"><div class="cv" style="${U(s.cover)?`background-image:url('${e(s.cover)}')`:''}"><div class="bg"><i>${s.type}</i>${s.ai?'<i class="ai">AI</i>':''}</div>${i!=null?`<div class="rk">${i+1}</div>`:''}</div><div class="in"><b>${e(s.title)}</b><small>${s.eps.length} bölüm · 👁 ${s.views||0}</small><br><small>${e((s.cats||[]).slice(0,2).join(' · '))}</small></div></div>`}
+function R(){document.documentElement.style.setProperty('--c',S.cfg.color);document.title=S.cfg.name+' | Kısa Drama Dizileri';
+ let h='';
+ if(S.cfg.maint&&!adm()&&V.p!='login'){$('app').innerHTML=`<div style="text-align:center;padding:18vh 20px"><div class="logo" style="font-size:40px">${e(S.cfg.name)}</div><h2>🛠 Bakım Modu</h2><p style="color:var(--mt)">Site şu an bakımda. Kısa süre sonra tekrar yayında olacağız.</p><button class="nb" onclick="login()">Yönetici girişi</button></div>${V.log?lg():''}`;return}
+ if(S.cfg.annOn&&S.cfg.ann)h+=`<div class="ann">📢 ${e(S.cfg.ann)}</div>`;
+ h+=`<header><div class="logo" onclick="go('home')"><span class="li">▶</span><span class="lt">${e(S.cfg.name)}</span></div><nav><a onclick="go('home')">Katalog</a><a onclick="go('home',{cat:'new'})">Yeni Çıkanlar</a><a onclick="go('home',{cat:'trend'})">Trendler</a><select style="width:auto;border:0" onchange="go('home',{cat:this.value})"><option value="">Kategoriler</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><a onclick="go('list')">Geçmiş ve Listem</a></nav><input style="max-width:200px" placeholder="🔍 Dizi ara..." value="${e(V.q)}" onkeydown="if(event.key=='Enter')go('home',{q:this.value})">${V.me?`<span>👤 ${e(V.me.u)}</span>${adm()?'<button class="btn s" onclick="go(\'admin\')">Yönetim</button>':''}<button class="btn g s" onclick="lo();go(\'home\')">Çıkış</button>`:'<button class="btn g" onclick="login()">Giriş Yap</button>'}</header>`;
+ 
+ h+=`<div class="wrap">${ad('T','top')}`;
+ h+=V.p=='home'?home():V.p=='detail'?detail():V.p=='list'?mylist():V.p=='page'?legal():adm()?admin():home();
+ h+=`</div><footer>© ${new Date().getFullYear()} ${e(S.cfg.name)} · <a href="${e(U(S.cfg.adLink))}">Reklam ver</a><div class="fl"><a onclick="go('page',{id:'about'})">Hakkımızda</a><a onclick="go('page',{id:'privacy'})">Gizlilik Politikası</a><a onclick="go('page',{id:'terms'})">Kullanım Şartları</a><a onclick="go('page',{id:'cookies'})">Çerez Politikası</a><a onclick="go('page',{id:'contact'})">İletişim</a></div></footer><div class="bn"><a onclick="go('home')">🏠<small>Ana Sayfa</small></a><a onclick="go('home',{cat:'trend'})">🔥<small>Trend</small></a><a onclick="go('home',{cat:'new'})">✨<small>Yeni</small></a><a onclick="go('list')">❤<small>Listem</small></a><a onclick="${V.me?(adm()?"go('admin')":"lo();go('home')"):'login()'}">👤<small>${V.me?(adm()?'Yönetim':'Çıkış'):'Giriş'}</small></a></div>`;
+ if(V.log)h+=lg();if(!P.ck)h+=cookie();
+ $('app').className=P.thr?'thr':'';$('app').innerHTML=h;post()}
+function home(){let L=S.series.slice(),t='';
+ if(V.q)L=L.filter(s=>s.title.toLowerCase().includes(V.q.toLowerCase())),t=`"${V.q}" sonuçları`;
+ else if(V.cat=='trend'){L.sort((a,b)=>(b.views||0)-(a.views||0));t='Trendler'}
+ else if(V.cat=='new'){L.reverse();t='Yeni Çıkanlar'}
+ else if(V.cat){L=L.filter(s=>(s.cats||[]).includes(V.cat));t=V.cat}
+ if(!S.series.length)return `<div class="hero"><h1>${e(S.cfg.name)}'a hoş geldin 🎬</h1><p>Henüz dizi eklenmedi. Yönetici girişi yapıp Yönetim Paneli → Diziler bölümünden ilk dizini ekle.</p></div>`;
+ if(t)return `<h2>${e(t)}</h2><div class="row">${L.map(s=>card(s)).join('')||'<p>Sonuç yok.</p>'}</div>`;
+ const f=S.series.find(s=>s.feat)||S.series[S.series.length-1];
+ const tr=S.series.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,10);
+ return `<div class="hero" style="${U(f.cover)?`background-image:linear-gradient(90deg,#0b0708 30%,#0b070855),url('${e(f.cover)}')`:''}"><div class="bg" style="position:static"><i>${f.type}</i>${f.ai?'<i class="ai">AI</i>':''}</div><h1>${e(f.title)}</h1><p>${e(f.desc.slice(0,160))}</p><div><button class="btn" onclick="go('detail',{id:${f.id},ep:0})">▶ Oynat</button></div></div>
+ <div class="mq"><div>${CATS.concat(CATS).map(c=>`<span onclick="go('home',{cat:'${c}'})">${c}</span>`).join('')}</div></div><div class="stp"><div><b data-n="${S.series.length}">0</b>Dizi</div><div><b data-n="${S.series.reduce((a,s)=>a+s.eps.length,0)}">0</b>Bölüm</div><div><b data-n="${S.series.reduce((a,s)=>a+(s.views||0),0)}">0</b>İzlenme</div><div><b data-n="${S.users.length}">0</b>Üye</div></div><h2>🔥 Şu An En Çok İzlenenler</h2><div class="row">${tr.map((s,i)=>card(s,i)).join('')}</div>
+ <h2>🆕 Yeni Eklenenler</h2><div class="row">${S.series.slice().reverse().slice(0,12).map(s=>card(s)).join('')}</div>
+ ${S.series.some(s=>s.type=='Dublaj')?`<h2>🎙 Dublajlılar</h2><div class="row">${S.series.filter(s=>s.type=='Dublaj').map(s=>card(s)).join('')}</div>`:''}`}
+function detail(){const s=S.series.find(x=>x.id==V.id);if(!s)return home();const ep=s.eps[V.ep],fv=(P.fav||[]).includes(s.id);
+ const u=ep?U(ep.url):'';const yt=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+ return `<div class="det"><div><div class="cv" style="${U(s.cover)?`background-image:url('${e(s.cover)}')`:''}"></div></div><div>
+ <span class="pill">Trendlerde</span><h1 style="margin:8px 0">${e(s.title)}</h1>
+ <span class="pill">Bölüm ${s.eps.length}</span><span class="pill">Dil ${s.type}</span>${s.ai?'<span class="pill">AI</span>':''}<span class="pill">👁 ${s.views||0} izlenme</span><br>${(s.cats||[]).map(c=>`<span class="pill" style="cursor:pointer" onclick="go('home',{cat:'${c}'})">${c}</span>`).join('')}
+ <p style="color:var(--mt);line-height:1.6">${e(s.desc)}</p><button class="btn g" onclick="fav(${s.id})">${fv?'💔 Listemden çıkar':'❤ Listeme ekle'}</button></div></div>
+ ${ep?`<div class="pl">${yt?`<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`:`<video id="vd" src="${e(u)}" controls playsinline></video>`}</div>
+ <div class="set"><b>⚙ Video Ayarları</b><span>Hız:</span>${[.5,.75,1,1.25,1.5,2,3].map(x=>`<button class="btn s sp ${P.spd==x?'on':'g'}" data-x="${x}" onclick="spd(${x})">${x}x</button>`).join('')}
+ <button class="btn s g" onclick="sk(-10)">⏪ 10sn</button><button class="btn s g" onclick="sk(10)">10sn ⏩</button>
+ <label class="tg"><input type="checkbox" ${P.auto?'checked':''} onchange="P.auto=this.checked;sp()">Otomatik sonraki</label>
+ <label class="tg"><input type="checkbox" ${P.loop?'checked':''} onchange="P.loop=this.checked;sp();post()">Döngü</label>
+ <label class="tg"><input type="checkbox" ${P.thr?'checked':''} onchange="P.thr=this.checked;sp();R()">Sinema modu</label>
+ <label class="tg">Parlaklık <input type="range" min=".4" max="1.6" step=".1" value="${P.br}" style="width:90px" oninput="P.br=this.value;sp();post()"></label>
+ ${yt?'<span>(YouTube videolarında hız ayarı oynatıcıdan yapılır)</span>':''}</div>`:'<p>Bu dizide henüz bölüm yok.</p>'}
+ <h2>Bölümler <span class="pill">${s.eps.length}</span></h2><div class="eps">${s.eps.map((x,i)=>`<div class="ep ${i==V.ep?'on':''}" title="${e(x.t)}" onclick="V.ep=${i};cnt(${s.id});R()">${String(i+1).padStart(2,'0')}</div>`).join('')}</div>
+ <h2>Bunları da sevebilirsin</h2><div class="row">${S.series.filter(x=>x.id!=s.id).slice(0,6).map(x=>card(x)).join('')}</div>`}
+let cn='';function cnt(id){const k=id+':'+V.ep;if(cn==k)return;cn=k;const s=S.series.find(x=>x.id==id);if(s){s.views=(s.views||0)+1;sv()}}
+function post(){const v=$('vd');if(!v)return;const s=V.id+':'+V.ep;v.playbackRate=P.spd;v.loop=P.loop;v.style.filter=`brightness(${P.br})`;
+ v.onloadedmetadata=()=>{if(P.pos[s]&&P.pos[s]<v.duration-3)v.currentTime=P.pos[s];v.playbackRate=P.spd};
+ v.onplay=()=>cnt(V.id);let t=0;v.ontimeupdate=()=>{if(Date.now()-t>4000){t=Date.now();P.pos[s]=v.currentTime;sp()}};
+ v.onended=()=>{const x=S.series.find(z=>z.id==V.id);if(P.auto&&!P.loop&&x&&V.ep<x.eps.length-1){V.ep++;R();const n=$('vd');n&&n.play().catch(()=>{})}}}
+function spd(x){P.spd=x;sp();const v=$('vd');if(v)v.playbackRate=x;document.querySelectorAll('.sp').forEach(b=>b.className='btn s sp '+(b.dataset.x==x?'on':'g'))}
+function sk(n){const v=$('vd');if(v)v.currentTime+=n}
+function fav(id){P.fav=P.fav||[];P.fav=P.fav.includes(id)?P.fav.filter(x=>x!=id):[...P.fav,id];sp();R()}
+function mylist(){const L=S.series.filter(s=>(P.fav||[]).includes(s.id));return `<h2>❤ Listem</h2><div class="row">${L.map(s=>card(s)).join('')||'<p style="color:var(--mt)">Listen boş.</p>'}</div>`}
+function login(){V.log=1;R()}
+function lg(){return `<div class="mod" onclick="if(event.target==this){V.log=0;R()}"><div class="mb"><h2 style="margin:0">Giriş Yap / Üye Ol</h2><input id="lu" placeholder="Kullanıcı adı"><input id="lp" type="password" placeholder="Şifre" onkeydown="if(event.key=='Enter')doLogin()"><button class="btn" onclick="doLogin()">Giriş Yap</button><button class="btn g" onclick="doReg()">Üye Ol</button></div></div>`}
+function doLogin(){const u=$('lu').value.trim(),p=$('lp').value;
+ if(u=='admin_76'&&p=='admin_76'){V.me={u,admin:1};V.log=0;V.p='admin';R();return toast('Yönetici girişi başarılı')}
+ const m=S.users.find(x=>x.u==u&&x.p==p);if(!m)return toast('Hatalı kullanıcı adı veya şifre');if(m.ban)return toast('Hesabınız engellendi');V.me={u};V.log=0;R()}
+function doReg(){const u=$('lu').value.trim(),p=$('lp').value;if(u.length<3||p.length<3||u=='admin_76')return toast('En az 3 karakter girin');if(S.users.some(x=>x.u==u))return toast('Bu ad alınmış');S.users.push({u,p,ban:0,d:today()});sv();V.me={u};V.log=0;R();toast('Üye oldun!')}
+/* ---- ADMIN ---- */
+const TABS=[['dash','📊 Genel Bakış'],['ser','🎬 Diziler'],['ann','📢 Duyuru / Bakım'],['usr','👥 Üyeler'],['ads','💰 Reklamlar'],['set','⚙ Site Ayarları']];
+function admin(){return `<div class="adm"><aside>${TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" onclick="V.tab='${t[0]}';V.edit=0;CV='';R()">${t[1]}</button>`).join('')}</aside><div>${({dash,ser,ann,usr,ads,set})[V.tab]()}</div></div>`}
+function dash(){const v=S.vis,ds=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return[d.slice(5),v.days[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),tv=S.series.reduce((a,s)=>a+(s.views||0),0),top=S.series.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,5);
+ return `<div class="pn"><div class="st"><div><b>${v.total}</b>Toplam ziyaret</div><div><b>${v.days[today()]||0}</b>Bugün</div><div><b>${v.uniq}</b>Tekil ziyaretçi</div><div><b>${S.users.length}</b>Üye</div><div><b>${S.series.length}</b>Dizi</div><div><b>${S.series.reduce((a,s)=>a+s.eps.length,0)}</b>Bölüm</div><div><b>${tv}</b>Toplam izlenme</div><div><b>${S.cfg.maint?'AÇIK':'Kapalı'}</b>Bakım modu</div></div></div>
+ <div class="pn"><b>Son 7 gün ziyaret</b><div class="bars" style="margin:14px 0 24px">${ds.map(x=>`<div style="height:${x[1]/mx*100}%"><span>${x[0]}</span></div>`).join('')}</div></div>
+ <div class="pn"><b>🏆 En çok izlenen videolar</b><table>${top.map(s=>`<tr><td>${e(s.title)}</td><td>👁 ${s.views||0}</td></tr>`).join('')||'<tr><td>Veri yok</td></tr>'}</table></div>`}
+function ser(){const s=S.series.find(x=>x.id==V.edit)||{title:'',desc:'',type:'Altyazı',ai:0,cats:[],feat:0,eps:[],cover:''};if(!CV)CV=s.cover||'';
+ return `<div class="pn"><b>${V.edit?'Diziyi Düzenle':'➕ Yeni Dizi Ekle'}</b><div class="f"><label>Başlık</label><input id="st" value="${e(s.title)}"></div><div class="f"><label>Açıklama</label><textarea id="sd" rows="3">${e(s.desc)}</textarea></div>
+ <div class="f"><label>Kapak (dosya yükle veya https bağlantısı)</label><input type="file" accept="image/*" onchange="cover(this)"><input id="sc" placeholder="https://..." value="${e(CV.startsWith('data:')?'':CV)}" oninput="CV=this.value"></div>
+ <div class="f"><label>Dil</label><select id="sy"><option ${s.type=='Altyazı'?'selected':''}>Altyazı</option><option ${s.type=='Dublaj'?'selected':''}>Dublaj</option></select></div>
+ <div class="tg f"><input type="checkbox" id="sa" ${s.ai?'checked':''}><label>AI etiketi</label><input type="checkbox" id="sf" ${s.feat?'checked':''}><label>Ana sayfada öne çıkar</label></div>
+ <div class="f"><label>Kategoriler</label><div>${CATS.map(c=>`<label class="pill"><input type="checkbox" class="cc" value="${c}" ${(s.cats||[]).includes(c)?'checked':''} style="width:auto"> ${c}</label>`).join('')}</div></div>
+ <div class="f"><label>Bölümler: her satıra "Bölüm başlığı | video bağlantısı (mp4/webm/YouTube)"</label><textarea id="se" rows="6" placeholder="Bölüm 1 | https://.../1.mp4">${e(s.eps.map(x=>x.t+' | '+x.url).join('\n'))}</textarea></div>
+ <button class="btn" onclick="saveSer()">💾 Kaydet</button> ${V.edit?'<button class="btn g" onclick="V.edit=0;CV=\'\';R()">Vazgeç</button>':''}</div>
+ <div class="pn"><b>Yayındaki diziler (${S.series.length})</b><table>${S.series.map(x=>`<tr><td>${e(x.title)}</td><td>${x.eps.length} böl.</td><td>${x.type}${x.ai?' · AI':''}</td><td><button class="btn s g" onclick="V.edit=${x.id};CV='';R()">Düzenle</button> <button class="btn s g" onclick="delSer(${x.id})">Sil</button></td></tr>`).join('')}</table></div>`}
+function cover(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,400/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);CV=c.toDataURL('image/jpeg',.75);toast('Kapak hazır')};im.src=r.result};r.readAsDataURL(f)}
+function saveSer(){const t=$('st').value.trim();if(!t)return toast('Başlık gerekli');
+ const eps=$('se').value.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const p=l.split('|');return p.length>1?{t:p[0].trim(),url:p.slice(1).join('|').trim()}:{t:'Bölüm '+(i+1),url:l}});
+ const o={title:t,desc:$('sd').value,cover:CV,type:$('sy').value,ai:$('sa').checked,feat:$('sf').checked,cats:[...document.querySelectorAll('.cc:checked')].map(x=>x.value),eps};
+ if(o.feat)S.series.forEach(x=>x.feat=0);
+ const s=S.series.find(x=>x.id==V.edit);if(s)Object.assign(s,o);else S.series.push(Object.assign(o,{id:Date.now(),views:0}));
+ sv();V.edit=0;CV='';R();toast('Kaydedildi')}
+function delSer(id){if(!confirm('Dizi silinsin mi?'))return;S.series=S.series.filter(x=>x.id!=id);sv();R()}
+function ann(){const c=S.cfg;return `<div class="pn"><b>📢 Duyuru</b><div class="f"><input id="an" value="${e(c.ann)}" placeholder="Duyuru metni"></div><div class="tg f"><input type="checkbox" id="ao" ${c.annOn?'checked':''}><label>Duyuruyu göster</label></div><button class="btn" onclick="S.cfg.ann=$('an').value;S.cfg.annOn=$('ao').checked;sv();R();toast('Kaydedildi')">Kaydet</button></div>
+ <div class="pn"><b>🛠 Bakım Modu</b><p style="color:var(--mt)">Açıkken ziyaretçiler bakım ekranı görür; yönetici siteyi görmeye devam eder.</p><button class="btn ${c.maint?'':'g'}" onclick="S.cfg.maint=!S.cfg.maint;sv();R()">${c.maint?'Bakım modu AÇIK - kapat':'Bakım modunu aç'}</button></div>`}
+function usr(){return `<div class="pn"><b>👥 Üyeler (${S.users.length})</b><table><tr><th>Kullanıcı</th><th>Kayıt</th><th>Durum</th><th></th></tr>${S.users.map((u,i)=>`<tr><td>${e(u.u)}</td><td>${u.d}</td><td>${u.ban?'🚫 Engelli':'✅ Aktif'}</td><td><button class="btn s g" onclick="S.users[${i}].ban=!S.users[${i}].ban;sv();R()">${u.ban?'Engeli kaldır':'Engelle / Yasakla'}</button> <button class="btn s g" onclick="if(confirm('Silinsin mi?')){S.users.splice(${i},1);sv();R()}">Sil</button></td></tr>`).join('')||'<tr><td colspan=4>Henüz üye yok</td></tr>'}</table></div>`}
+function ads(){const c=S.cfg,f=(k,n)=>`<div class="f"><label>${n} banner görsel (https) ve bağlantı</label><input id="ai${k}" placeholder="Görsel https://..." value="${e(c['ad'+k].img)}"><input id="al${k}" placeholder="Tıklanınca gidilecek https://..." value="${e(c['ad'+k].link)}"></div>`;
+ return `<div class="pn"><b>💰 Reklam Alanları</b><div class="tg f"><input type="checkbox" id="ado" ${c.adsOn?'checked':''}><label>Reklam alanlarını göster</label></div><div class="f"><label>Boş alan yazısı</label><input id="adt" value="${e(c.adText)}"></div><div class="f"><label>Reklam iletişim bağlantısı (mailto: veya https)</label><input id="adk" value="${e(c.adLink)}"></div>${f('T','Üst')}<button class="btn" onclick="saveAds()">Kaydet</button></div>`}
+function saveAds(){const c=S.cfg;c.adsOn=$('ado').checked;c.adText=$('adt').value;c.adLink=$('adk').value;['T'].forEach(k=>c['ad'+k]={img:$('ai'+k).value,link:$('al'+k).value});sv();R();toast('Kaydedildi')}
+function set(){const c=S.cfg;return `<div class="pn"><b>⚙ Site Ayarları</b><div class="f"><label>Site adı</label><input id="sn" value="${e(c.name)}"></div><div class="f"><label>Tema rengi</label><input id="sk" type="color" value="${c.color}" style="height:44px"></div><button class="btn" onclick="S.cfg.name=$('sn').value||'DramaPall';S.cfg.color=$('sk').value;sv();R();toast('Kaydedildi')">Kaydet</button></div>
+ <div class="pn"><b>⚠ Tehlikeli bölge</b><p style="color:var(--mt)">Tüm veriler bu tarayıcıda saklanır.</p><button class="btn g" onclick="if(confirm('Tüm veriler silinsin mi?')){localStorage.removeItem(K);location.reload()}">Tüm verileri sıfırla</button></div>`}
+/* v2 */
+let EP=[],EPk=null,AP=0;
+const vdb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('dp_vid',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}catch(x){no()}});
+async function vput(k,b){try{const d=await vdb();return await new Promise(ok=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(b,k);t.oncomplete=()=>ok(1);t.onerror=()=>ok(0)})}catch(x){return 0}}
+async function vget(k){try{const d=await vdb();return await new Promise(ok=>{const q=d.transaction('v').objectStore('v').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(x){return null}}
+const ft=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function epRows(){return EP.map((x,i)=>`<div class="er"><b>${i+1}</b><input placeholder="Bölüm başlığı" value="${e(x.t)}" oninput="EP[${i}].t=this.value"><input placeholder="Video bağlantısı (https) veya sağdan dosya seç" value="${e(x.url||'')}" oninput="EP[${i}].url=this.value"><label class="btn s g">📁 Seç<input type="file" accept="video/*" hidden onchange="pick(${i},this.files)"></label><button class="btn s g" onclick="EP.splice(${i},1);er()">✕</button>${x.vid?`<small class="ok">✔ Cihazdan yüklendi: ${e(x.fn||'video')}</small>`:''}</div>`).join('')||'<p style="color:var(--mt)">Henüz bölüm yok. Aşağıdan ekle.</p>'}
+function er(){$('epl').innerHTML=epRows()}
+async function pick(i,fs){const f=fs[0];if(!f)return;toast('Video yükleniyor...');const k='v'+Date.now()+i;if(await vput(k,f)){EP[i].vid=k;EP[i].fn=f.name;EP[i].url='';if(!EP[i].t)EP[i].t='Bölüm '+(i+1);er();toast('Video hazır')}else toast('Video kaydedilemedi')}
+async function pickMany(fs){toast('Videolar yükleniyor...');for(const f of [...fs].sort((a,b)=>a.name.localeCompare(b.name,'tr',{numeric:true}))){const k='v'+Date.now()+Math.random().toString(36).slice(2,6);if(await vput(k,f))EP.push({t:'Bölüm '+(EP.length+1),url:'',vid:k,fn:f.name})}er();toast('Hazır')}
+function ser(){const s=S.series.find(x=>x.id==V.edit)||{title:'',desc:'',type:'Altyazı',ai:0,cats:[],feat:0,eps:[],cover:''};if(EPk!==V.edit){EP=s.eps.map(x=>({...x}));EPk=V.edit}if(!CV)CV=s.cover||'';
+ return `<div class="pn"><b>${V.edit?'Diziyi Düzenle':'➕ Yeni Dizi Ekle'}</b><div class="f"><label>Başlık</label><input id="st" value="${e(s.title)}"></div><div class="f"><label>Açıklama</label><textarea id="sd" rows="3">${e(s.desc)}</textarea></div>
+ <div class="f"><label>Kapak (galeriden seç veya https bağlantısı)</label><input type="file" accept="image/*" onchange="cover(this)"><input id="sc" placeholder="https://..." value="${e(CV.startsWith('data:')?'':CV)}" oninput="CV=this.value"></div>
+ <div class="f"><label>Dil</label><select id="sy"><option ${s.type=='Altyazı'?'selected':''}>Altyazı</option><option ${s.type=='Dublaj'?'selected':''}>Dublaj</option></select></div>
+ <div class="tg f"><input type="checkbox" id="sa" ${s.ai?'checked':''}><label>AI etiketi</label><input type="checkbox" id="sf" ${s.feat?'checked':''}><label>Ana sayfada öne çıkar</label></div>
+ <div class="f"><label>Kategoriler</label><div>${CATS.map(c=>`<label class="pill"><input type="checkbox" class="cc" value="${c}" ${(s.cats||[]).includes(c)?'checked':''} style="width:auto"> ${c}</label>`).join('')}</div></div>
+ <div class="f"><label>Bölümler (video: cihazdan dosya seç veya bağlantı yapıştır)</label><div id="epl">${epRows()}</div><div><button class="btn s g" onclick="EP.push({t:'Bölüm '+(EP.length+1),url:''});er()">＋ Bölüm ekle</button> <label class="btn s">🎞 Birden çok video seç<input type="file" accept="video/*" multiple hidden onchange="pickMany(this.files)"></label></div></div>
+ <button class="btn" onclick="saveSer()">💾 Kaydet</button> ${V.edit?'<button class="btn g" onclick="V.edit=0;CV=\'\';R()">Vazgeç</button>':''}</div>
+ <div class="pn"><b>Yayındaki diziler (${S.series.length})</b><table>${S.series.map(x=>`<tr><td>${e(x.title)}</td><td>${x.eps.length} böl. · 👁 ${x.views||0}</td><td>${x.type}${x.ai?' · AI':''}${x.feat?' · ⭐':''}</td><td><button class="btn s g" onclick="V.edit=${x.id};CV='';R()">Düzenle</button> <button class="btn s g" onclick="S.series.forEach(z=>z.feat=0);S.series.find(z=>z.id==${x.id}).feat=1;sv();R()">⭐</button> <button class="btn s g" onclick="delSer(${x.id})">Sil</button></td></tr>`).join('')}</table></div>`}
+function saveSer(){const t=$('st').value.trim();if(!t)return toast('Başlık gerekli');const eps=EP.filter(x=>x.url||x.vid).map((x,i)=>({t:x.t||'Bölüm '+(i+1),url:(x.url||'').trim(),vid:x.vid,fn:x.fn}));if(!eps.length)return toast('En az bir bölüm videosu ekle');
+ const o={title:t,desc:$('sd').value,cover:CV,type:$('sy').value,ai:$('sa').checked,feat:$('sf').checked,cats:[...document.querySelectorAll('.cc:checked')].map(x=>x.value),eps};if(o.feat)S.series.forEach(x=>x.feat=0);
+ const s=S.series.find(x=>x.id==V.edit);if(s)Object.assign(s,o);else S.series.push(Object.assign(o,{id:Date.now(),views:0}));sv();V.edit=0;CV='';EPk=null;R();toast('Kaydedildi ✔')}
+function detail(){const s=S.series.find(x=>x.id==V.id);if(!s)return home();const ep=s.eps[V.ep],fv=(P.fav||[]).includes(s.id),n=s.eps.length,yt=ep&&(ep.url||'').match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+ let pl;if(!ep)pl='<div class="nov">Bu dizide henüz bölüm yok</div>';else if(yt)pl=`<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`;
+ else pl=`<video id="vd" playsinline preload="metadata"></video><div class="vt"><span class="chip">Bölüm ${V.ep+1}/${n}</span><button class="chip" onclick="fs()">⛶ Tam ekran</button></div><div class="vs"><button onclick="nx(-1)">⌃</button>BÖLÜM<button onclick="nx(1)">⌄</button></div><button class="bp" id="bp" onclick="tg()">▶</button>
+ <div class="vc"><div class="skb" onclick="seek(event)"><i id="skf"></i></div><div class="cr"><button onclick="sk(-10)">⟲</button><button id="pb" onclick="tg()">▶</button><button onclick="sk(10)">⟳</button><span id="tm">0:00 / 0:00</span></div><div class="cr"><button onclick="mu(this)">🔊</button><input type="range" min="0" max="1" step=".05" value="1" oninput="$('vd').volume=this.value"><button onclick="$('sm').classList.toggle('on')">⚙</button></div></div>
+ <div class="sm" id="sm"><button class="btn s g" onclick="pip()">▣ Küçük ekran</button><button class="btn s g" onclick="fit()">⤢ Doldur / Sığdır</button><span style="width:100%;color:var(--mt)">Uyku zamanlayıcı</span>${[15,30,60].map(m=>`<button class="btn s g" onclick="slp(${m})">${m} dk</button>`).join('')}<button class="btn s g" onclick="slp(0)">Kapat</button><span style="width:100%;color:var(--mt)">Oynatma hızı</span>${[.5,.75,1,1.25,1.5,2,3].map(x=>`<button class="btn s sp ${P.spd==x?'on':'g'}" data-x="${x}" onclick="spd(${x})">${x}x</button>`).join('')}<label class="tg" style="width:100%"><input type="checkbox" ${P.loop?'checked':''} onchange="P.loop=this.checked;sp();$('vd').loop=this.checked">Döngü</label><label class="tg" style="width:100%">☀ <input type="range" min=".4" max="1.6" step=".1" value="${P.br}" oninput="P.br=this.value;sp();$('vd').style.filter='brightness('+this.value+')'"></label></div>`;
+ return `<div class="wt"><div class="wi"><div class="crumb">Ana Sayfa › Diziler › ${e(s.title)}</div><h1>${e(s.title)} <span class="ac">${V.ep+1}. Bölüm</span></h1><span class="pill">${s.type}</span>${s.ai?'<span class="pill">AI</span>':''}<span class="pill">👁 ${s.views||0}</span>${(s.cats||[]).map(c=>`<span class="pill" style="cursor:pointer" onclick="go('home',{cat:'${c}'})">${c}</span>`).join('')}<p style="color:var(--mt);line-height:1.7">${e(s.desc)}</p></div>
+ <div class="vp" id="vp">${pl}</div>
+ <div class="wp"><div class="ab"><button class="btn g s" onclick="fav(${s.id})">${fv?'💔 Listemden çıkar':'❤ Listeme ekle'}</button><button class="btn g s" onclick="share()">↗ Paylaş</button></div><b>Bölümler</b><div class="eg" style="margin-top:10px">${s.eps.map((x,i)=>`<div class="ep ${i==V.ep?'on':''}" title="${e(x.t)}" onclick="pe(${i})">${i+1}</div>`).join('')}</div><div style="margin-top:12px"><button class="btn s ${P.auto?'on':'g'}" onclick="P.auto=!P.auto;sp();this.textContent='● Sonraki Bölüme Oto Geçiş: '+(P.auto?'Açık':'Kapalı')">● Sonraki Bölüme Oto Geçiş: ${P.auto?'Açık':'Kapalı'}</button></div></div></div>
+ <h2>Bunları da sevebilirsin</h2><div class="row">${S.series.filter(x=>x.id!=s.id).slice(0,6).map(x=>card(x)).join('')}</div>`}
+function pe(i){V.ep=i;AP=1;R()}
+function nx(d){const s=S.series.find(x=>x.id==V.id),i=V.ep+d;if(i<0||i>=s.eps.length)return toast(d>0?'Son bölüm':'İlk bölüm');pe(i)}
+function tg(){const v=$('vd');if(v)v.paused?v.play().catch(()=>{}):v.pause()}
+function seek(ev){const v=$('vd'),r=ev.currentTarget.getBoundingClientRect();v.currentTime=(ev.clientX-r.left)/r.width*v.duration}
+function mu(b){const v=$('vd');v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊'}
+function fs(){const x=$('vp'),v=$('vd');if(document.fullscreenElement)return document.exitFullscreen();if(x.requestFullscreen)x.requestFullscreen();else if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+function share(){const u=location.href;navigator.share?navigator.share({title:S.cfg.name,url:u}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(u),toast('Bağlantı kopyalandı'))}
+function post(){try{rvo();cu()}catch(x){}document.querySelectorAll('.row').forEach(r=>[...r.children].forEach((c,i)=>c.style.setProperty('--n',i)));const v=$('vd');if(!v)return;const s=S.series.find(x=>x.id==V.id),ep=s&&s.eps[V.ep];if(!ep)return;const key=V.id+':'+V.ep;
+ (async()=>{let u=U(ep.url);if(ep.vid){const b=await vget(ep.vid);if(b)u=URL.createObjectURL(b)}
+ if(!u){$('bp').style.display='none';v.outerHTML='<div class="nov">Bu video bu cihazda bulunamadı. Yönetici bölümü yeniden yüklemeli.</div>';return}
+ v.src=u;v.playbackRate=P.spd;v.loop=P.loop;v.style.filter=`brightness(${P.br})`;v.onclick=tap;v.style.objectFit=P.fit||'contain';
+ v.onloadedmetadata=()=>{if(P.pos[key]&&P.pos[key]<v.duration-3)v.currentTime=P.pos[key];v.playbackRate=P.spd};
+ v.onplay=()=>{cnt(V.id);$('bp').style.display='none';$('pb').textContent='⏸'};v.onpause=()=>{$('bp').style.display='';$('pb').textContent='▶'};
+ let t=0;v.ontimeupdate=()=>{$('skf').style.width=(v.currentTime/v.duration*100||0)+'%';$('tm').textContent=ft(v.currentTime)+' / '+ft(v.duration);if(Date.now()-t>4000){t=Date.now();P.pos[key]=v.currentTime;sp()}};
+ v.onended=()=>{if(P.auto&&!P.loop&&V.ep<s.eps.length-1)pe(V.ep+1)};if(AP){AP=0;v.play().catch(()=>{})}})()}
+function rvo(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});document.querySelectorAll('.wrap>h2,.stp,.mq').forEach(x=>{x.classList.add('rv');io.observe(x)})}
+function cu(){document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n;let i=0;const id=setInterval(()=>{i++;el.textContent=Math.round(t*Math.min(1,i/30));if(i>=30)clearInterval(id)},30)})}
+async function pip(){const v=$('vd');try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch(x){toast('Bu cihaz küçük ekranı desteklemiyor')}}
+function fit(){const v=$('vd');P.fit=P.fit=='cover'?'contain':'cover';v.style.objectFit=P.fit;sp();toast(P.fit=='cover'?'Ekranı doldur':'Sığdır')}
+let sl,lt=0,tt;function slp(m){clearTimeout(sl);if(m){sl=setTimeout(()=>{const v=$('vd');v&&v.pause()},m*6e4);toast('Uyku zamanlayıcı: '+m+' dk')}else toast('Zamanlayıcı kapatıldı')}
+function tap(ev){const v=$('vd'),n=Date.now(),r=v.getBoundingClientRect(),x=ev.clientX-r.left;if(n-lt<300){lt=0;clearTimeout(tt);if(x<r.width*.35){sk(-10);toast('⏪ 10 sn geri')}else if(x>r.width*.65){sk(10);toast('10 sn ileri ⏩')}else tg();return}lt=n;tt=setTimeout(tg,300)}
+addEventListener('keydown',ev=>{const v=$('vd');if(!v||/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;const k=ev.key.toLowerCase();if(k==' '){ev.preventDefault();tg()}else if(k=='arrowright')sk(10);else if(k=='arrowleft')sk(-10);else if(k=='arrowup'){ev.preventDefault();nx(-1)}else if(k=='arrowdown'){ev.preventDefault();nx(1)}else if(k=='f')fs();else if(k=='m')mu({})});
+function cookie(){return `<div class="ckb" id="ckb"><div><b>🍪 Çerez Tercihleri</b><p>Deneyimini iyileştirmek, izleme geçmişini hatırlamak ve ziyaret istatistikleri için çerez ve yerel depolama kullanıyoruz. <a style="color:#ffb3b3;cursor:pointer" onclick="go('page',{id:'cookies'})">Çerez Politikası</a> · <a style="color:#ffb3b3;cursor:pointer" onclick="go('page',{id:'privacy'})">Gizlilik</a></p></div><div class="cb"><button class="btn" onclick="ck(2)">Tümünü Kabul Et</button><button class="btn g" onclick="ck(1)">Sadece Gerekli</button></div></div>`}
+function ck(v){P.ck=v;sp();const b=$('ckb');b&&b.remove()}
+const LG={about:n=>['Hakkımızda',`<p>${n}, kısa ve etkileyici dizileri tek yerde buluşturan bir mini dizi platformudur. Amacımız dakikalar içinde sürükleyici hikâyeler sunmak ve her bölümü telefonundan kolayca izlemeni sağlamaktır.</p><h3>Neler sunuyoruz?</h3><p>Dublajlı ve altyazılı diziler, bölüm hatırlama, izleme listesi, hız ve parlaklık ayarları, küçük ekran, uyku zamanlayıcı ve tam ekran izleme. Kataloğumuzu düzenli olarak yeni dizilerle güncelliyoruz.</p>`],
+privacy:n=>['Gizlilik Politikası',`<p>${n} olarak gizliliğine önem veriyoruz. Bu politika, hangi verileri neden işlediğimizi açıklar.</p><h3>Toplanan veriler</h3><p>Üye olduğunda kullanıcı adın ve şifren; siteyi kullanırken izleme listen, kaldığın bölüm, oynatıcı tercihlerin ve anonim ziyaret istatistikleri işlenir.</p><h3>Kullanım amacı</h3><p>Hizmeti sunmak, tercihlerini hatırlamak, siteyi geliştirmek ve güvenliği sağlamak. Verilerin üçüncü kişilere satılmaz.</p><h3>Hakların (KVKK md. 11)</h3><p>Verilerine erişme, düzeltme, silme ve işlenmesine itiraz etme hakkına sahipsin. Talepler için İletişim sayfasındaki adresi kullanabilirsin.</p>`],
+terms:n=>['Kullanım Şartları',`<p>${n} sitesini kullanarak aşağıdaki şartları kabul etmiş olursun.</p><h3>Kullanım</h3><p>Site kişisel ve ticari olmayan kullanım içindir. Hesabını ve şifreni korumak senin sorumluluğundadır; kötüye kullanım durumunda hesaplar engellenebilir.</p><h3>İçerik ve telif</h3><p>Sitedeki içeriklerin hakları ilgili hak sahiplerine aittir. İçeriklerin izinsiz kopyalanması, dağıtılması veya yeniden yayınlanması yasaktır.</p><h3>Sorumluluk</h3><p>Hizmet kesintisiz olacağı garanti edilmeden, olduğu gibi sunulur. Şartlar önceden haber verilmeden güncellenebilir.</p>`],
+cookies:n=>['Çerez Politikası',`<p>${n}, tarayıcında küçük veriler saklayarak çalışır.</p><h3>Zorunlu</h3><p>Oturum, izleme listesi ve bu tercihin için gereklidir; kapatılamaz.</p><h3>Tercih ve istatistik</h3><p>Oynatıcı ayarların, kaldığın yer ve anonim ziyaret sayacı. Çerez banner’ında “Sadece Gerekli” seçersen ziyaret istatistiği tutulmaz.</p><h3>Yönetim</h3><p>Tarayıcı ayarlarından çerezleri istediğin zaman silebilirsin.</p>`],
+contact:n=>['İletişim',`<p>Reklam, iş birliği, telif hakkı bildirimi, kişisel veri talebi ve her türlü soru için bize ulaşabilirsin:</p><p><a style="color:#ffb3b3" href="${e(U(S.cfg.adLink))}">${e(String(S.cfg.adLink).replace('mailto:',''))}</a></p>`]};
+function legal(){const pg=(LG[V.id]||LG.about)(e(S.cfg.name));return `<div class="lg2"><h1>${pg[0]}</h1>${pg[1]}<div class="nv">${Object.keys(LG).map(k=>`<button class="btn s g" onclick="go('page',{id:'${k}'})">${LG[k]('')[0]}</button>`).join('')}</div></div>`}
+/* ---- SUNUCU BAĞLANTISI ---- */
+const api=(u,b)=>fetch('/api/'+u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>r.json()).catch(()=>({}));
+async function ld(){const d=await api('state');S=Object.assign({cfg:D.cfg,series:[],users:[],vis:{total:0,days:{},uniq:0}},d);S.cfg=Object.assign({},D.cfg,S.cfg);V.me=d.me||null;try{Object.assign(P,JSON.parse(localStorage.getItem(PK)))}catch(x){}}
+async function boot(){await ld();R();if(P.ck!=1){let n=false;try{n=!localStorage.getItem('dp_seen');localStorage.setItem('dp_seen',1)}catch(x){}api('visit',{n})}}
+let st;function sv(){if(!adm())return;clearTimeout(st);st=setTimeout(()=>api('admin/save',{cfg:S.cfg,series:S.series,users:S.users}).then(d=>{if(d.error)toast('Kaydedilemedi: '+d.error)}),400)}
+function cnt(id){const k=id+':'+V.ep;if(cn==k)return;cn=k;const s=S.series.find(x=>x.id==id);if(s)s.views=(s.views||0)+1;api('view',{id})}
+function lo(){V.me=null;api('logout',{}).then(ld).then(R)}
+async function doLogin(){const d=await api('login',{u:$('lu').value.trim(),p:$('lp').value});if(d.error)return toast(d.error);V.log=0;await ld();V.p=d.admin?'admin':'home';R();toast('Giriş başarılı')}
+async function doReg(){const d=await api('register',{u:$('lu').value.trim(),p:$('lp').value});if(d.error)return toast(d.error);V.log=0;await ld();R();toast('Üye oldun!')}
+async function up(f){const c=S.cl||{};if(!c.c||!c.p){toast('Cloudinary ayarı yok');return ''}const fd=new FormData();fd.append('file',f);fd.append('upload_preset',c.p);const r=await fetch('https://api.cloudinary.com/v1_1/'+c.c+'/video/upload',{method:'POST',body:fd}).then(r=>r.json()).catch(()=>({}));return r.secure_url||''}
+async function pick(i,fs){const f=fs[0];if(!f)return;toast('Video yükleniyor...');const u=await up(f);if(!u)return toast('Yükleme başarısız');EP[i].url=u;EP[i].fn=f.name;if(!EP[i].t)EP[i].t='Bölüm '+(i+1);er();toast('Video hazır')}
+async function pickMany(fs){toast('Videolar yükleniyor...');for(const f of [...fs].sort((a,b)=>a.name.localeCompare(b.name,'tr',{numeric:true}))){const u=await up(f);if(u)EP.push({t:'Bölüm '+(EP.length+1),url:u,fn:f.name})}er();toast('Hazır')}
+boot();
+
+</script></body></html>
